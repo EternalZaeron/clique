@@ -8,7 +8,7 @@ Built for **Long Tail: Seeker Mobile Apps with CoinGecko Data** (CoinGecko × Su
 
 [![CI](https://github.com/EternalZaeron/clique/actions/workflows/ci.yml/badge.svg)](https://github.com/EternalZaeron/clique/actions/workflows/ci.yml)
 
-**[Download the APK](https://github.com/EternalZaeron/clique/releases/latest)** (Android, arm64) · [How CoinGecko is used](#how-coingecko-is-used) · [How Solana Mobile is used](#how-solana-mobile-is-used)
+**[Watch the demo (2:02)](https://youtube.com/shorts/w6obgeXHJRk)** · **[Download the APK](https://github.com/EternalZaeron/clique/releases/latest)** (Android, arm64) · [How CoinGecko is used](#how-coingecko-is-used) · [How Solana Mobile is used](#how-solana-mobile-is-used)
 
 | Moments | A trade | Chat | Week |
 | --- | --- | --- | --- |

@@ -185,6 +185,10 @@ export default {
         return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Clique</title><link rel="icon" href="/icon.png"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#6B54E1;color:#fff;font:600 18px system-ui"><div style="text-align:center"><img src="/icon.png" width="96" height="96" style="border-radius:22px"><p>Clique: your friends\' trades on Solana</p></div>', { headers: { 'content-type': 'text/html; charset=utf-8' } })
       }
 
+      // ---- Digital Asset Links: tells wallets that the Clique app (this package, signed with our release key) owns this domain,
+      // so Phantom and others can verify the app instead of warning that it may be impersonating someone ----
+      if (path === '/.well-known/assetlinks.json') return new Response(JSON.stringify([{ relation: ['delegate_permission/common.handle_all_urls', 'delegate_permission/common.get_login_creds'], target: { namespace: 'android_app', package_name: 'app.clique.mobile', sha256_cert_fingerprints: ['6C:5C:0D:04:29:04:45:68:5D:B7:8C:E2:4B:4A:E4:3A:2C:4B:0A:0D:E3:DE:F0:45:A2:51:F9:E9:95:9D:F8:99'] } }]), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' } })
+
       // ---- coin card, public ----
       const coin = path.match(/^\/v1\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})$/)
       if (coin && !limit(`coin:${ip}`, 60)) return fail(429, 'Too many requests. Wait a minute')

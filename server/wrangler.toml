@@ -1,4 +1,6 @@
 name = "huddle-api"
+# reached only through the "app" Worker (front/), so the public address carries the Clique name
+workers_dev = false
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 

@@ -1,5 +1,5 @@
 // Talks to our Worker (server/), which holds the CoinGecko key. Also builds the demo circle used in previews.
-export const API = process.env.EXPO_PUBLIC_API ?? 'https://huddle-api.dollartoday.workers.dev'
+export const API = process.env.EXPO_PUBLIC_API ?? 'https://app.cliqueapp.workers.dev'
 
 export interface TokenInfo { address: string; symbol: string; name: string; image: string | null; priceUsd: number }
 export interface Card extends TokenInfo { change: { h1: number | null; h24: number | null }; chart: number[]; volume24hUsd: number | null; liquidityUsd: number | null; marketCapUsd: number | null; launchedAt?: number | null }

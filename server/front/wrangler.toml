@@ -1,0 +1,10 @@
+# The public address of the Clique API. It hands every request to the core Worker over a service binding,
+# so the core keeps its data, secrets and cron while the app and wallets see a Clique address.
+name = "app"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[services]]
+binding = "CORE"
+service = "huddle-api"

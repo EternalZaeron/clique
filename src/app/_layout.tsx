@@ -13,7 +13,7 @@ import { palette } from '../lib/theme'
 // Solana calls go through our server, which holds the RPC key
 const cluster = createSolanaMainnet({ url: process.env.EXPO_PUBLIC_RPC ?? `${API}/v1/rpc` })
 // wallets show this while asking to connect; the icon path is relative to uri and served by our worker
-const identity: AppIdentity = { name: 'Clique', uri: 'https://huddle-api.dollartoday.workers.dev', icon: 'icon.png' }
+const identity: AppIdentity = { name: 'Clique', uri: 'https://app.cliqueapp.workers.dev', icon: 'icon.png' }
 
 export default function Layout() {
   const [loaded] = useFonts({ Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, Figtree_800ExtraBold, Figtree_900Black, GeistMono_600SemiBold, GeistMono_700Bold })

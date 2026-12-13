@@ -65,7 +65,7 @@ CoinGecko's wallet trades are merged with the wallet's own Solana transactions, 
 ## How it's built
 
 ```
-Android app (Expo, React Native)  ──►  Cloudflare Worker (huddle-api)  ──►  CoinGecko API
+Android app (Expo, React Native)  ──►  Cloudflare Workers (app, core)  ──►  CoinGecko API
    Mobile Wallet Adapter                  Durable Objects: one per clique        Solana RPC
    Jupiter swaps, USDC tips               (moments, chat, members)               Firebase push
    home-screen widgets                    a one-minute cron for auto-sharing     GIPHY

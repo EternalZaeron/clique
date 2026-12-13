@@ -94,6 +94,7 @@ export function HomeScreen({ circle, moments, chat, cards, inbox, onReact, onTip
               </View>
             )
           })}
+          <Text style={{ fontFamily: font.bodyMedium, fontSize: 11, color: c.muted }}>Prices by CoinGecko</Text>
         </ScrollView>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -16 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
@@ -171,6 +172,7 @@ export function HomeScreen({ circle, moments, chat, cards, inbox, onReact, onTip
             </Appear>
           )
         }) : null}
+        {shown.length ? <Text style={{ fontFamily: font.bodyMedium, fontSize: 12, color: c.muted, textAlign: 'center', marginTop: 18 }}>Prices and charts by CoinGecko</Text> : null}
       </ScrollView>
       <MomentSheet m={current} who={current ? who(current.wallet) : undefined} members={members} onClose={() => setOpen(null)} onReact={(e) => current && onReact(current.id, e)} onTip={() => current && onTip(current)} onBuy={() => current && onBuy(current)} onSell={onSell ? () => current && onSell(current) : undefined} onPost={onPost ? () => { if (current) { setOpen(null); onPost(current) } } : undefined} />
     </>

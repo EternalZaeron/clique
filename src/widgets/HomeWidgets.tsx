@@ -21,6 +21,12 @@ export interface WData {
 
 const C = { card: '#17141E', line: '#26222E', ink: '#F6F3FA', muted: '#9C95AB', good: '#2FE0A0', bad: '#FF5C72', violet: '#6A58E1', ping: '#FF5B3A', dark: '#0E0C13', onColor: '#140F1C' } as const
 const F = { black: 'Figtree_900Black', heavy: 'Figtree_800ExtraBold', bold: 'Figtree_700Bold', num: 'GeistMono_700Bold' }
+/** CoinGecko attribution, required wherever its prices show */
+const Attribution = ({ w, h, color = C.muted }: { w: number; h: number; color?: `#${string}` }) => (
+  <FlexWidget style={{ width: w, height: h, alignItems: 'flex-end', justifyContent: 'flex-end', paddingRight: 12, paddingBottom: 6 }}>
+    <TextWidget text="Data by CoinGecko" style={{ fontFamily: F.bold, fontSize: 9, color }} />
+  </FlexWidget>
+)
 const tone = (v: number | null) => (v === null ? C.muted : v >= 0 ? C.good : C.bad)
 type Hex = `#${string}`
 
@@ -129,6 +135,7 @@ export function FriendTradeWidget({ d, w, h }: { d: WData; w: number; h: number 
           </FlexWidget>
         )}
       </FlexWidget>
+      <Attribution w={w} h={h} />
     </OverlapWidget>
   )
 }
@@ -190,12 +197,16 @@ export function HoldingsWidget({ d, w, h }: { d: WData; w: number; h: number }) 
             </FlexWidget>
           </FlexWidget>
         ))}
+        <TextWidget text={'Data by\nCoinGecko'} maxLines={2} style={{ fontFamily: F.bold, fontSize: 8, color: C.muted, textAlign: 'right' }} />
       </FlexWidget>
     )
   }
   return (
     <FlexWidget clickAction="OPEN_APP" style={{ width: w, height: h, borderRadius: 28, backgroundColor: C.card, padding: 14 }}>
-      <TextWidget text={`What ${d.clique} holds`} maxLines={1} style={{ fontFamily: F.heavy, fontSize: 15, color: C.ink, marginBottom: 6 }} />
+      <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+        <TextWidget text={`What ${d.clique} holds`} maxLines={1} truncate="END" style={{ width: Math.max(60, w - 28 - 92), fontFamily: F.heavy, fontSize: 15, color: C.ink }} />
+        <TextWidget text="Data by CoinGecko" style={{ width: 92, textAlign: 'right', fontFamily: F.bold, fontSize: 9, color: C.muted }} />
+      </FlexWidget>
       {rows.map((k) => (
         <FlexWidget key={k.address} style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', marginTop: 6 }}>
           <Logo coin={k} size={28} />
@@ -252,6 +263,7 @@ export function PingWidget({ d, w, h }: { d: WData; w: number; h: number }) {
             {p.card.h24 !== null ? <TextWidget text={`  ${pct(p.card.h24)}`} style={{ fontFamily: F.num, fontSize: 12, color: tone(p.card.h24) }} /> : null}
           </FlexWidget>
         ) : null}
+        {p.card ? <TextWidget text="Data by CoinGecko" style={{ fontFamily: F.bold, fontSize: 9, color: '#FFFFFFB3', marginTop: 3 }} /> : null}
       </FlexWidget>
     </OverlapWidget>
   )

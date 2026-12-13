@@ -2,7 +2,7 @@
 
 **A private circle of friends who see each other's real Solana trades.**
 
-You and a few friends join a clique. When one of you buys or sells a coin, the trade shows up as a moment in everyone's feed, read straight from the wallet and verified on Solana. Friends react, tip $1 in USDC, or buy the same coin in one tap. Every number comes from CoinGecko.
+You and a few friends join a clique. When one of you buys or sells a coin, the trade shows up as a moment in everyone's feed, read straight from the wallet and verified on Solana. Friends react, tip $1 in USDC, or buy the same coin in one tap. Every price comes from CoinGecko.
 
 Built for **Long Tail: Seeker Mobile Apps with CoinGecko Data** (CoinGecko × Superteam, December 2026).
 
@@ -10,11 +10,15 @@ Built for **Long Tail: Seeker Mobile Apps with CoinGecko Data** (CoinGecko × Su
 
 **[Download the APK](https://github.com/EternalZaeron/clique/releases/latest)** (Android, arm64) · [How CoinGecko is used](#how-coingecko-is-used) · [How Solana Mobile is used](#how-solana-mobile-is-used)
 
-| Moments | A trade | Chat | Week | Me |
-| --- | --- | --- | --- | --- |
-| ![Feed](docs/screens/feed.webp) | ![Moment](docs/screens/moment.webp) | ![Chat](docs/screens/chat.webp) | ![Week](docs/screens/week.webp) | ![Me](docs/screens/me.webp) |
+| Moments | A trade | Chat | Week |
+| --- | --- | --- | --- |
+| ![Feed](docs/screens/feed.webp) | ![Moment](docs/screens/moment.webp) | ![Chat](docs/screens/chat.webp) | ![Week](docs/screens/week.webp) |
 
 The screenshots are the app's built-in demo, which runs without a wallet.
+
+## Built during the hackathon
+
+All of Clique was built during Long Tail. The project was scaffolded on 9 December 2026 with `npx solana-mobile@latest create` (the `expo-kit-uniwind` template), and Clique itself was built on it from 11 December: the app, the server, trade detection, payments, chat and widgets.
 
 ## Why
 
@@ -46,6 +50,8 @@ All market and wallet data comes from the CoinGecko API (Pro), called only from 
 | DEX volume and liquidity | `/onchain/networks/solana/pools/{pool}` |
 | 48-hour chart on every moment | `/onchain/networks/solana/pools/{pool}/ohlcv/hour` |
 | Coin names and images for listed coins | `/search`, `/coins/{id}` |
+
+CoinGecko is credited wherever its data appears: on every chart, the price ticker, coin cards in chat, the Week tab, the buy and sell sheets, and the home-screen widgets.
 
 CoinGecko's wallet trades are merged with the wallet's own Solana transactions, so a swap shows up within seconds, including multi-hop routes. When both sources see the same transaction, CoinGecko's numbers win. Prices are cached briefly on the server so a whole clique shares one lookup.
 
@@ -83,9 +89,11 @@ The server (needs a Cloudflare account and a CoinGecko API key):
 ```bash
 cd server
 npm install
-cp .dev.vars.example .dev.vars   # fill in CG_KEY and SESSION_SECRET
+cp .dev.vars.example .dev.vars   # the env example; fill in CG_KEY and SESSION_SECRET
 npx wrangler dev
 ```
+
+Optional server secrets, set with `npx wrangler secret put`: `SOLANA_RPC` (a mainnet RPC URL), `GIPHY_KEY` (chat GIFs) and `FCM_SA` (a Firebase service account for push). No real keys are in the repository.
 
 The app points at the hosted API by default. Without a wallet it opens a demo clique, so you can look around before connecting.
 

@@ -136,7 +136,10 @@ export function CoinMini({ card, onColor }: { card: Card; onColor?: boolean }) {
         <Text numberOfLines={1} style={{ fontFamily: font.heavy, color: c.ink, fontSize: 15 }}>${card.symbol}</Text>
         <Text numberOfLines={1} style={{ fontFamily: font.num, color: c.ink, fontSize: 13 }}>{price(card.priceUsd)} <Text style={{ color: tone }}>{ch === null ? '' : pct(ch)}</Text></Text>
       </View>
-      {n > 2 ? <PriceChart values={card.chart} width={74} height={30} tail={25} /> : null}
+      <View style={{ alignItems: 'flex-end' }}>
+        {n > 2 ? <PriceChart values={card.chart} width={74} height={30} tail={25} /> : null}
+        <Text style={{ fontFamily: font.bodyMedium, fontSize: 9, color: c.muted, marginTop: 2 }}>CoinGecko</Text>
+      </View>
     </View>
   )
 }

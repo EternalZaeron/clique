@@ -89,13 +89,13 @@ The server (needs a Cloudflare account and a CoinGecko API key):
 ```bash
 cd server
 npm install
-cp .dev.vars.example .dev.vars   # the env example; fill in CG_KEY and SESSION_SECRET
+cp .env.example .dev.vars   # fill in CG_KEY and SESSION_SECRET
 npx wrangler dev
 ```
 
 Optional server secrets, set with `npx wrangler secret put`: `SOLANA_RPC` (a mainnet RPC URL), `GIPHY_KEY` (chat GIFs) and `FCM_SA` (a Firebase service account for push). No real keys are in the repository.
 
-The app points at the hosted API by default. Without a wallet it opens a demo clique, so you can look around before connecting.
+The app points at the hosted API by default; `.env.example` in the project root shows how to point it elsewhere. Without a wallet it opens a demo clique, so you can look around before connecting.
 
 ## License
 

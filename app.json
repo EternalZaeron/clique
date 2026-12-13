@@ -18,9 +18,23 @@
         "backgroundColor": "#6B54E1"
       },
       "googleServicesFile": "./google-services.json",
-      "versionCode": 20
+      "versionCode": 21,
+      "backgroundColor": "#0A080D"
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0A080D",
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#0A080D",
+            "image": "./assets/adaptive-icon.png"
+          }
+        }
+      ],
       [
         "expo-dev-client",
         {
@@ -116,6 +130,7 @@
       ]
     ],
     "icon": "./assets/icon.png",
-    "version": "1.0.19"
+    "version": "1.0.20",
+    "backgroundColor": "#0A080D"
   }
 }

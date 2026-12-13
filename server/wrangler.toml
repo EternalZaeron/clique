@@ -21,6 +21,7 @@ new_sqlite_classes = ["Store"]
 
 [vars]
 CG_PLAN = "pro"
+APK_URL = "https://github.com/EternalZaeron/clique/releases/latest"
 
 [triggers]
 crons = ["* * * * *"]

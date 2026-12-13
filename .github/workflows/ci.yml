@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - name: App types
+        run: npm ci --ignore-scripts && npx tsc --noEmit
+      - name: Server types
+        working-directory: server
+        run: npm ci --ignore-scripts && npx tsc --noEmit

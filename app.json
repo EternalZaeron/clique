@@ -1,0 +1,121 @@
+{
+  "expo": {
+    "scheme": "huddle",
+    "userInterfaceStyle": "dark",
+    "orientation": "default",
+    "web": {
+      "output": "static"
+    },
+    "name": "Clique",
+    "slug": "huddle",
+    "android": {
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "package": "app.clique.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6B54E1"
+      },
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 18
+    },
+    "plugins": [
+      [
+        "expo-dev-client",
+        {
+          "showMenuAtLaunch": false,
+          "skipOnboarding": true
+        }
+      ],
+      "expo-router",
+      "expo-font",
+      "./plugins/withNoForceDark",
+      "./plugins/withReleaseSigning",
+      "./plugins/withNotificationChannels",
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./assets/fonts/Figtree_900Black.ttf",
+            "./assets/fonts/Figtree_800ExtraBold.ttf",
+            "./assets/fonts/Figtree_700Bold.ttf",
+            "./assets/fonts/GeistMono_700Bold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "CliqueFriend",
+              "label": "Friend's trade",
+              "description": "A friend's latest trade, live",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000,
+              "minResizeWidth": "110dp",
+              "minResizeHeight": "110dp",
+              "previewImage": "./assets/widgets/cliquefriend.png"
+            },
+            {
+              "name": "CliqueMood",
+              "label": "Clique week",
+              "description": "How your clique's week is going",
+              "minWidth": "110dp",
+              "minHeight": "50dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000,
+              "minResizeWidth": "110dp",
+              "minResizeHeight": "50dp",
+              "previewImage": "./assets/widgets/cliquemood.png"
+            },
+            {
+              "name": "CliqueHoldings",
+              "label": "Clique holds",
+              "description": "Coins your friends hold now",
+              "minWidth": "180dp",
+              "minHeight": "50dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000,
+              "minResizeWidth": "180dp",
+              "minResizeHeight": "50dp",
+              "previewImage": "./assets/widgets/cliqueholdings.png"
+            },
+            {
+              "name": "CliquePing",
+              "label": "Latest ping",
+              "description": "The last loud ping in your clique",
+              "minWidth": "180dp",
+              "minHeight": "50dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000,
+              "minResizeWidth": "180dp",
+              "minResizeHeight": "50dp",
+              "previewImage": "./assets/widgets/cliqueping.png"
+            }
+          ]
+        }
+      ],
+      "expo-image",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#6B54E1",
+          "sounds": [
+            "./assets/sounds/clique_ping.mp3",
+            "./assets/sounds/clique_message.wav"
+          ]
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "version": "1.0.17"
+  }
+}

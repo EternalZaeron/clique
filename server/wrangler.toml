@@ -1,0 +1,26 @@
+name = "huddle-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+
+[[durable_objects.bindings]]
+name = "CIRCLE"
+class_name = "Circle"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Circle"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Store"]
+
+[vars]
+CG_PLAN = "pro"
+
+[triggers]
+crons = ["* * * * *"]
